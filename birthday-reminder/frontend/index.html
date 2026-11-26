@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Reminder</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL BIRTHDAY LIST</p>
+                <h1>Birthday Reminder</h1>
+                <p class="muted">Keep important birthdays in one place.</p>
+            </div>
+
+            <a class="button secondary" href="/api/calendar/export">
+                Export Calendar
+            </a>
+        </header>
+
+
+        <!-- ADD BIRTHDAY SECTION -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="form-heading">Add a Birthday</h2>
+                    <p class="muted">
+                        The message and photograph are optional.
+                    </p>
+                </div>
+            </div>
+
+            <form id="birthday-form">
+
+                <input type="hidden" id="birthday-id">
+
+                <div class="form-grid">
+
+                    <label>
+                        Name
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            maxlength="100"
+                            required
+                        >
+                    </label>
+
+
+                    <label>
+                        Birth Month
+
+                        <select
+                            id="birth-month"
+                            name="birth_month"
+                            required
+                        >
+                            <option value="">Choose a month</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Birth Date
+
+                        <select
+                            id="birth-date"
+                            name="birth_date"
+                            required
+                        >
+                            <option value="">Choose a day</option>
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Upload Photograph
+
+                        <input
+                            id="photo"
+                            name="photo"
+                            type="file"
+                            accept=".jpg,.jpeg,.png,.webp,.gif,image/*"
+                        >
+                    </label>
+
+
+                    <label class="full-width">
+                        Birthday Message (Optional)
+
+                        <textarea
+                            id="birthday-message"
+                            name="birthday_message"
+                            rows="3"
+                            maxlength="1000"
+                            placeholder="Write a birthday wish or personal note..."
+                        ></textarea>
+                    </label>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        class="button"
+                        type="submit"
+                        id="save-button"
+                    >
+                        Save Birthday
+                    </button>
+
+                    <button
+                        class="button secondary hidden"
+                        type="button"
+                        id="cancel-edit"
+                    >
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="form-feedback" class="feedback" role="status"></p>
+
+        </section>
+
+
+
+        <!-- SAVED BIRTHDAYS SECTION -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Saved Birthdays</h2>
+                    <p class="muted">
+                        The next upcoming birthdays appear first.
+                    </p>
+                </div>
+
+                <input
+                    id="search"
+                    class="search"
+                    type="search"
+                    placeholder="Search names..."
+                >
+
+            </div>
+
+
+            <div id="birthday-list" class="birthday-list">
+                <p class="muted">Loading birthdays...</p>
+            </div>
+
+        </section>
+
+
+        <p class="footnote">
+            Calendar export creates recurring yearly events.
+            Import the file into your phone's calendar application.
+        </p>
+
+    </main>
+
+
+    <script src="/js/birthdays.js"></script>
+
+</body>
+</html>
